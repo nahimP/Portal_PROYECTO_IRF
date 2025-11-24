@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro - Fondos Concursables Perú</title>
+  <style>
+    :root {
+      --color-principal: #003366;
+      --color-secundario: #d62828;
+      --color-fondo: #f4f6f8;
+      --color-blanco: #ffffff;
+      --color-texto: #222;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: var(--color-fondo);
+      color: var(--color-texto);
+    }
+
+    header {
+      background: var(--color-principal);
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 80vh;
+      padding: 1rem;
+    }
+
+    .registro-card {
+      background: var(--color-blanco);
+      border-radius: 12px;
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+      padding: 2rem;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 1rem;
+      color: var(--color-principal);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    input {
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 0.8rem;
+      background: var(--color-secundario);
+      border: none;
+      color: white;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #b91d1d;
+    }
+
+    .link {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .link a {
+      color: var(--color-principal);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .link a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      background: var(--color-principal);
+      color: white;
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Fondos Concursables Perú</h1>
+    <p>Regístrate para acceder a convocatorias y postular</p>
+  </header>
+
+  <main>
+    <div class="registro-card">
+      <h2>Crear cuenta</h2>
+      <p>Completa tus datos para registrarte en el portal</p>
+
+      <form id="registroForm" onsubmit="return registrarUsuario(event)">
+        <input type="text" id="nombre" placeholder="Nombre completo" required />
+        <input type="email" id="correo" placeholder="Correo electrónico" required />
+        <input type="text" id="claveSol" placeholder="Clave SOL (SUNAT)" required minlength="6" />
+        <input type="password" id="clave" placeholder="Contraseña" required minlength="6" />
+        <button type="submit">Registrarme</button>
+      </form>
+
+      <div class="link">
+        ¿Ya tienes una cuenta? <a href="login.html">Inicia sesión aquí</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Fondos Concursables Perú | Lima, Perú</p>
+  </footer>
+
+  <script>
+    function registrarUsuario(event) {
+      event.preventDefault();
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const correo = document.getElementById("correo").value.trim();
+      const claveSol = document.getElementById("claveSol").value.trim();
+      const clave = document.getElementById("clave").value.trim();
+
+      if (!nombre || !correo || !clave || !claveSol) {
+        alert("Por favor, completa todos los campos.");
+        return false;
+      }
+
+      localStorage.setItem(
+        "usuarioRegistrado",
+        JSON.stringify({ nombre, correo, claveSol, clave })
+      );
+
+      alert("✅ Registro exitoso. Ahora puedes iniciar sesión.");
+      window.location.href = "login.html";
+      return false;
+    }
+  </script>
+</body>
+</html>
+

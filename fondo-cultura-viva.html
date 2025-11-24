@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fondo Cultura Viva 2025 - Fondos Concursables Perú</title>
+  <meta name="description" content="Fondo Cultura Viva 2025 - Promoviendo la diversidad cultural y la creación artística en todo el Perú.">
+  <meta name="keywords" content="fondos, cultura, arte, comunidades, Perú, convocatorias">
+  <meta name="author" content="Gobierno del Perú">
+  <meta name="theme-color" content="#003366">
+
+  <style>
+    :root {
+      --color-principal: #003366;
+      --color-secundario: #d62828;
+      --color-fondo: #f7f7f7;
+      --color-blanco: #fff;
+      --color-texto: #333;
+      --color-exito: #2e7d32;
+      --color-advertencia: #e67e22;
+      --color-cerrado: #888;
+      --color-evaluar: #198754;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: var(--color-fondo);
+      color: var(--color-texto);
+    }
+
+    header {
+      background: var(--color-principal);
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    header h1 { margin-bottom: 0.3rem; }
+
+    .contenedor {
+      max-width: 1100px;
+      margin: 2rem auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 2rem;
+    }
+
+    .encabezado-fondo {
+      background: var(--color-principal);
+      color: white;
+      padding: 1rem;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .estado {
+      display: inline-block;
+      padding: 0.4rem 0.8rem;
+      border-radius: 5px;
+      font-weight: bold;
+      margin-top: 0.5rem;
+    }
+    .estado.abierto { background: var(--color-exito); color: white; }
+    .estado.por-abrir { background: var(--color-advertencia); color: white; }
+    .estado.cerrado { background: var(--color-cerrado); color: white; }
+
+    .info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .info-item {
+      background: #eef3f7;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .descripcion { margin: 2rem 0; }
+
+    .botones {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .botones a, button {
+      background: var(--color-secundario);
+      color: white;
+      text-decoration: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 6px;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .botones a:hover, button:hover { opacity: 0.9; }
+
+    .boton-evaluar {
+      background: var(--color-evaluar);
+    }
+
+    .botones a[disabled], button[disabled] {
+      background: var(--color-cerrado);
+      cursor: not-allowed;
+    }
+
+    footer {
+      background: var(--color-principal);
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    footer a { color: white; text-decoration: underline; }
+
+    .botones-footer {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .botones-footer a {
+      background: var(--color-evaluar);
+      color: white;
+      padding: 0.8rem 1.2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .botones-footer a.video {
+      background: var(--color-secundario);
+    }
+
+    .botones-footer a:hover {
+      opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+      .botones, .botones-footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Fondos Concursables Perú</h1>
+    <p>Promoviendo la cultura viva y las expresiones artísticas del Perú</p>
+  </header>
+
+  <main class="contenedor">
+    <div class="encabezado-fondo">
+      <h2>Fondo Cultura Viva 2025</h2>
+      <p>Apoyo a proyectos artísticos y culturales que promuevan la diversidad e identidad nacional.</p>
+      <span id="estado-fondo" class="estado abierto">Abierto</span>
+    </div>
+
+    <section class="info" aria-label="Información del fondo">
+      <div class="info-item">
+        <h4>🗓 Plazo de postulación</h4>
+        <p>Hasta el <strong>30 de noviembre de 2025</strong></p>
+      </div>
+      <div class="info-item">
+        <h4>👥 Dirigido a</h4>
+        <p>Asociaciones culturales, colectivos artísticos, comunidades y gestores culturales.</p>
+      </div>
+      <div class="info-item">
+        <h4>💰 Monto máximo</h4>
+        <p>Hasta S/ 80,000 por proyecto.</p>
+      </div>
+      <div class="info-item">
+        <h4>🏛 Entidad convocante</h4>
+        <p>Ministerio de Cultura del Perú.</p>
+      </div>
+    </section>
+
+    <section class="descripcion">
+      <h3>Descripción del fondo</h3>
+      <p>
+        El Fondo Cultura Viva 2025 busca fortalecer el tejido cultural peruano mediante el financiamiento de proyectos que rescaten, valoren y difundan las expresiones culturales y artísticas en todo el país. Se priorizarán iniciativas comunitarias y propuestas con impacto social.
+      </p>
+    </section>
+
+    <div class="botones">
+      <a href="bases-fondo-cultura2025.pdf" target="_blank">📄 Descargar bases</a>
+      <button id="btn-postular">📝 Postular ahora</button>
+      <a href="index.html">⬅ Volver al portal</a>
+    </div>
+
+    <section class="resultados-previos" style="margin-top: 3rem; background:#eef3f7; padding:1.5rem; border-radius:8px;">
+      <h3>🎨 Proyectos ganadores anteriores</h3>
+      <ul>
+        <li>2024: "Danzas del Ande" – Cusco</li>
+        <li>2023: "Talleres de Arte para Niños Amazónicos" – Loreto</li>
+        <li>2022: "Música y Memoria" – Lima</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Fondos Concursables Perú | Lima, Perú</p>
+    <p>📧 cultura@fondosperu.gob.pe | ☎ (01) 555-6789</p>
+    <p><a href="manual-usuario.pdf" target="_blank">📘 Manual del Postulante</a></p>
+
+    <div class="botones-footer">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScfqxGPFywDiYkNaZREm9o6zvB7ccTVpsC8gEkINsa45JKaIA/viewform?usp=header" target="_blank" class="boton-evaluar">⭐ Evaluar experiencia</a>
+      <a href="manual-video.html" target="_blank" class="video">🎬 Ver video explicativo</a>
+    </div>
+  </footer>
+
+  <script>
+    const estadoFondo = "abierto";
+    const botonPostular = document.getElementById("btn-postular");
+
+    function actualizarEstado() {
+      const etiqueta = document.getElementById("estado-fondo");
+      etiqueta.className = "estado " + estadoFondo;
+      etiqueta.textContent =
+        estadoFondo === "abierto" ? "Abierto" :
+        estadoFondo === "por-abrir" ? "Por abrir" : "Cerrado";
+
+      botonPostular.disabled = (estadoFondo !== "abierto");
+    }
+
+    actualizarEstado();
+
+    botonPostular.addEventListener("click", () => {
+      if (estadoFondo === "abierto") {
+        alert("Redirigiendo al formulario de postulación para el Fondo Cultura Viva...");
+        window.location.href = "postulacion-fondo.html";
+      } else {
+        alert("La postulación aún no está disponible o ya ha finalizado.");
+      }
+    });
+  </script>
+</body>
+</html>

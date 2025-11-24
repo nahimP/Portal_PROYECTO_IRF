@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fondo Innovación 2025 - Fondos Concursables Perú</title>
+  <meta name="description" content="Fondo de innovación tecnológica del Perú - Convocatoria 2025 para proyectos con impacto regional.">
+  <meta name="keywords" content="fondos concursables, innovación, tecnología, Perú, convocatorias">
+  <meta name="author" content="Gobierno del Perú">
+  <meta name="theme-color" content="#003366">
+
+  <style>
+    :root {
+      --color-principal: #003366;
+      --color-secundario: #d62828;
+      --color-fondo: #f7f7f7;
+      --color-blanco: #fff;
+      --color-texto: #333;
+      --color-exito: #2e7d32;
+      --color-advertencia: #e67e22;
+      --color-cerrado: #888;
+      --color-evaluar: #198754;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: var(--color-fondo);
+      color: var(--color-texto);
+    }
+
+    header {
+      background: var(--color-principal);
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    header h1 { margin-bottom: 0.3rem; }
+
+    .contenedor {
+      max-width: 1100px;
+      margin: 2rem auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 2rem;
+    }
+
+    .encabezado-fondo {
+      background: var(--color-principal);
+      color: white;
+      padding: 1rem;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .estado {
+      display: inline-block;
+      padding: 0.4rem 0.8rem;
+      border-radius: 5px;
+      font-weight: bold;
+      margin-top: 0.5rem;
+    }
+    .estado.abierto { background: var(--color-exito); color: white; }
+    .estado.por-abrir { background: var(--color-advertencia); color: white; }
+    .estado.cerrado { background: var(--color-cerrado); color: white; }
+
+    .info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .info-item {
+      background: #eef3f7;
+      border-radius: 8px;
+      padding: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .info-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    .descripcion { margin: 2rem 0; }
+
+    .botones {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .botones a, button {
+      background: var(--color-secundario);
+      color: white;
+      text-decoration: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 6px;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .botones a:hover, button:hover { opacity: 0.9; }
+
+    .botones a[disabled], button[disabled] {
+      background: var(--color-cerrado);
+      cursor: not-allowed;
+    }
+
+    .resultados-previos {
+      margin-top: 3rem;
+      padding: 1.5rem;
+      background: #eef3f7;
+      border-radius: 8px;
+    }
+
+    footer {
+      background: var(--color-principal);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+    }
+
+    footer a { color: white; text-decoration: underline; }
+
+    /* --- SECCIÓN DE BOTONES DEL PIE DE PÁGINA --- */
+    .acciones-footer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .acciones-footer a {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      border-radius: 6px;
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .acciones-footer .evaluar {
+      background: var(--color-evaluar);
+    }
+
+    .acciones-footer .manual {
+      background: var(--color-secundario);
+    }
+
+    .acciones-footer a:hover {
+      opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+      .botones { flex-direction: column; }
+      .acciones-footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Fondos Concursables Perú</h1>
+    <p>Convocatoria abierta para impulsar la innovación y el desarrollo nacional</p>
+  </header>
+
+  <main class="contenedor">
+
+    <div class="encabezado-fondo">
+      <h2>Fondo Innovación 2025</h2>
+      <p>Apoyo a proyectos tecnológicos e innovadores que fortalezcan el desarrollo regional.</p>
+      <span id="estado-fondo" class="estado abierto">Abierto</span>
+    </div>
+
+    <section class="info" aria-label="Información del fondo">
+      <div class="info-item">
+        <h4>🗓 Plazo de postulación</h4>
+        <p>Hasta el <strong>15 de diciembre de 2025</strong></p>
+      </div>
+      <div class="info-item">
+        <h4>👥 Dirigido a</h4>
+        <p>Personas naturales o jurídicas con proyectos de innovación tecnológica o científica.</p>
+      </div>
+      <div class="info-item">
+        <h4>💰 Monto máximo</h4>
+        <p>Hasta S/ 150,000 por proyecto.</p>
+      </div>
+      <div class="info-item">
+        <h4>🏢 Entidad convocante</h4>
+        <p>Ministerio de la Producción - Programa Nacional de Innovación.</p>
+      </div>
+    </section>
+
+    <section class="descripcion">
+      <h3>Descripción del fondo</h3>
+      <p>
+        Este fondo busca impulsar el desarrollo tecnológico en sectores estratégicos del Perú mediante el financiamiento de proyectos innovadores con impacto social y económico. Los postulantes deberán presentar propuestas orientadas a resolver problemas locales con soluciones sostenibles.
+      </p>
+    </section>
+
+    <div class="botones">
+      <a href="bases-fondo-innovacion2025.pdf" target="_blank" rel="noopener noreferrer">📄 Descargar bases</a>
+      <button id="btn-postular">📝 Postular ahora</button>
+      <a href="index.html">⬅ Volver al portal</a>
+    </div>
+
+    <section class="resultados-previos">
+      <h3>Resultados de convocatorias anteriores</h3>
+      <ul>
+        <li>2024: 25 proyectos ganadores en regiones andinas.</li>
+        <li>2023: 30 proyectos innovadores financiados.</li>
+        <li>2022: 28 proyectos con impacto nacional.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Fondos Concursables Perú | Lima, Perú</p>
+    <p>📧 contacto@fondosperu.gob.pe | ☎ (01) 123-4567</p>
+    <p><a href="manual-usuario.pdf" target="_blank" rel="noopener noreferrer">📘 Solicitar Capacitación / Manual de Uso</a></p>
+
+    <!-- BOTONES UNO AL LADO DEL OTRO -->
+    <div class="acciones-footer">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScfqxGPFywDiYkNaZREm9o6zvB7ccTVpsC8gEkINsa45JKaIA/viewform?usp=header" 
+         target="_blank" 
+         
+         rel="noopener noreferrer" 
+         class="evaluar">⭐ Evaluar Experiencia</a>
+
+      <a href="manual-video.html" 
+         target="_blank" 
+         rel="noopener noreferrer" 
+         class="manual">▶ Ver Manual en Video</a>
+    </div>
+  </footer>
+
+  <script>
+    const estadoFondo = "abierto";
+    const botonPostular = document.getElementById("btn-postular");
+
+    function actualizarEstado() {
+      const etiqueta = document.getElementById("estado-fondo");
+      etiqueta.className = "estado " + estadoFondo;
+      etiqueta.textContent =
+        estadoFondo === "abierto" ? "Abierto" :
+        estadoFondo === "por-abrir" ? "Por abrir" : "Cerrado";
+
+      botonPostular.disabled = (estadoFondo !== "abierto");
+    }
+
+    actualizarEstado();
+
+    botonPostular.addEventListener("click", () => {
+      if (estadoFondo === "abierto") {
+        alert("Redirigiendo al login para postulación...");
+        window.location.href = "login.html";
+      } else {
+        alert("La postulación aún no está disponible o ya ha finalizado.");
+      }
+    });
+  </script>
+
+</body>
+</html>
+

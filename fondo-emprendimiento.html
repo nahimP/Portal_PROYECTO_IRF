@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fondo Emprendimiento 2025 - Fondos Concursables Perú</title>
+  <meta name="description" content="Fondo Emprendimiento 2025 - Impulsa ideas innovadoras y proyectos empresariales sostenibles en el Perú.">
+  <meta name="keywords" content="fondos, emprendimiento, innovación, Perú, convocatorias">
+  <meta name="author" content="Gobierno del Perú">
+  <meta name="theme-color" content="#003366">
+
+  <style>
+    :root {
+      --color-principal: #003366;
+      --color-secundario: #d62828;
+      --color-fondo: #f7f7f7;
+      --color-blanco: #fff;
+      --color-texto: #333;
+      --color-exito: #2e7d32;
+      --color-advertencia: #e67e22;
+      --color-cerrado: #888;
+      --color-evaluar: #198754;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: var(--color-fondo);
+      color: var(--color-texto);
+    }
+
+    header {
+      background: var(--color-principal);
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    header h1 { margin-bottom: 0.3rem; }
+
+    .contenedor {
+      max-width: 1100px;
+      margin: 2rem auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 2rem;
+    }
+
+    .encabezado-fondo {
+      background: var(--color-principal);
+      color: white;
+      padding: 1rem;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .estado {
+      display: inline-block;
+      padding: 0.4rem 0.8rem;
+      border-radius: 5px;
+      font-weight: bold;
+      margin-top: 0.5rem;
+    }
+    .estado.abierto { background: var(--color-exito); color: white; }
+    .estado.por-abrir { background: var(--color-advertencia); color: white; }
+    .estado.cerrado { background: var(--color-cerrado); color: white; }
+
+    .info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .info-item {
+      background: #eef3f7;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .descripcion { margin: 2rem 0; }
+
+    .botones {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .botones a, button {
+      background: var(--color-secundario);
+      color: white;
+      text-decoration: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 6px;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .botones a:hover, button:hover { opacity: 0.9; }
+
+    .boton-evaluar {
+      background: var(--color-evaluar);
+    }
+
+    .botones a[disabled], button[disabled] {
+      background: var(--color-cerrado);
+      cursor: not-allowed;
+    }
+
+    footer {
+      background: var(--color-principal);
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    footer a { color: white; text-decoration: underline; }
+
+    .botones-footer {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .botones-footer a {
+      background: var(--color-evaluar);
+      color: white;
+      padding: 0.8rem 1.2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .botones-footer a.video {
+      background: var(--color-secundario);
+    }
+
+    .botones-footer a:hover {
+      opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+      .botones, .botones-footer { flex-direction: column; }
+    }
+
+    /* --- Modal cerrado temporalmente --- */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-contenido {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      animation: aparecer 0.3s ease;
+    }
+
+    @keyframes aparecer {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal h3 { color: var(--color-secundario); margin-bottom: 1rem; }
+    .modal button {
+      background: var(--color-principal);
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 6px;
+      margin-top: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .modal button:hover { opacity: 0.8; }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Fondos Concursables Perú</h1>
+    <p>Impulsando la innovación y el emprendimiento en todo el país</p>
+  </header>
+
+  <main class="contenedor">
+    <div class="encabezado-fondo">
+      <h2>Fondo de Emprendimiento 2025</h2>
+      <p>Apoyo a ideas innovadoras y proyectos empresariales sostenibles con impacto social.</p>
+      <span id="estado-fondo" class="estado cerrado">Cerrado</span>
+    </div>
+
+    <section class="info">
+      <div class="info-item">
+        <h4>🗓 Plazo de postulación</h4>
+        <p>Próxima convocatoria: marzo 2026</p>
+      </div>
+      <div class="info-item">
+        <h4>👥 Dirigido a</h4>
+        <p>Emprendedores, startups, asociaciones productivas y jóvenes innovadores.</p>
+      </div>
+      <div class="info-item">
+        <h4>💰 Monto máximo</h4>
+        <p>Hasta S/ 100,000 por proyecto.</p>
+      </div>
+      <div class="info-item">
+        <h4>🏛 Entidad convocante</h4>
+        <p>Ministerio de la Producción del Perú.</p>
+      </div>
+    </section>
+
+    <section class="descripcion">
+      <h3>Descripción del fondo</h3>
+      <p>
+        El Fondo de Emprendimiento 2025 busca fortalecer el ecosistema emprendedor peruano mediante el financiamiento de iniciativas innovadoras, sostenibles y con impacto económico y social. Se priorizarán proyectos que promuevan empleo y desarrollo local.
+      </p>
+    </section>
+
+    <div class="botones">
+      <a href="bases-fondo-emprendimiento2025.pdf" target="_blank">📄 Descargar bases</a>
+      <button id="btn-postular">📝 Postular ahora</button>
+      <a href="index.html">⬅ Volver al portal</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Fondos Concursables Perú | Lima, Perú</p>
+    <p>📧 emprendimiento@fondosperu.gob.pe | ☎ (01) 555-6789</p>
+    <p><a href="manual-usuario.pdf" target="_blank">📘 Manual del Postulante</a></p>
+
+    <div class="botones-footer">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScfqxGPFywDiYkNaZREm9o6zvB7ccTVpsC8gEkINsa45JKaIA/viewform?usp=header" target="_blank" class="boton-evaluar">⭐ Evaluar experiencia</a>
+
+      <!-- 🔥 AQUÍ ESTÁ EL CAMBIO SOLICITADO 🔥 -->
+      <a href="manual-video.html" target="_blank" class="video">🎬 Ver video explicativo</a>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="modalCerrado" class="modal">
+    <div class="modal-contenido">
+      <h3>⚠️ Fondo cerrado temporalmente</h3>
+      <p>Las postulaciones se habilitarán próximamente.<br>Te invitamos a revisar la próxima convocatoria.</p>
+      <button id="cerrarModal">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("modalCerrado");
+    const btnPostular = document.getElementById("btn-postular");
+    const btnCerrar = document.getElementById("cerrarModal");
+
+    btnPostular.addEventListener("click", () => {
+      modal.style.display = "flex";
+    });
+
+    btnCerrar.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    window.addEventListener("click", (e) => {
+      if (e.target === modal) modal.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
